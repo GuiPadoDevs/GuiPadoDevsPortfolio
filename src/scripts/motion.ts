@@ -107,24 +107,6 @@ function initScroll() {
     );
   }
 
-  // Faixa da arte: entra com clip + escala e assenta conforme o scroll
-  const banner = document.querySelector<HTMLElement>("[data-banner]");
-  const bannerImg = document.querySelector<HTMLElement>("[data-banner-img]");
-  if (banner && bannerImg) {
-    track(
-      scroll(
-        animate(banner, { clipPath: ["inset(12% 8% 12% 8% round 24px)", "inset(0% 0% 0% 0% round 24px)"] }, { ease: "linear" }),
-        { target: banner, offset: ["start end", "center 65%"] },
-      ),
-    );
-    track(
-      scroll(animate(bannerImg, { scale: [1.18, 1] }, { ease: "linear" }), {
-        target: banner,
-        offset: ["start end", "end start"],
-      }),
-    );
-  }
-
   // Linha da timeline "desenhando" conforme o scroll
   const line = document.querySelector<HTMLElement>("[data-timeline-line]");
   const timeline = document.querySelector<HTMLElement>("[data-timeline]");

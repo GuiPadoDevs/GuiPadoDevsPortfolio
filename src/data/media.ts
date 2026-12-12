@@ -10,5 +10,5 @@ export const heroImage = profilePhoto;
 /** `object-position` usado para enquadrar o rosto no card do hero / CV. */
 export const heroFocus = "50% 30%";
 
-/** Arte panorâmica 2:1 (faixa cinematográfica + Open Graph). */
+/** Arte panorâmica 2:1 — usada como imagem de compartilhamento (Open Graph). */
 export const bannerImage = banner;

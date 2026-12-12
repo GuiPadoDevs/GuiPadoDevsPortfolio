@@ -21,17 +21,16 @@ Importe o repositório na Vercel — o preset **Astro** é detectado automaticam
 
 ```
 src/
-├── assets/profile-banner.png   # arte GPD (otimizada para WebP/srcset no build)
+├── assets/                     # Profile.jpeg (foto) e banner_profile.png (arte / Open Graph)
 ├── data/
 │   ├── profile.ts              # ⭐ todo o conteúdo do currículo (tipado)
-│   └── media.ts                # quais imagens usar no hero / banner / OG
+│   └── media.ts                # quais imagens usar no hero / OG
 ├── layouts/BaseLayout.astro    # SEO, OG, JSON-LD, fontes, View Transitions
 ├── scripts/motion.ts           # coreografia: reveals, scroll, tilt, abas, filtro FLIP
 ├── styles/global.css           # tokens (@theme) e componentes base
 ├── components/
 │   ├── Nav.astro               # navegação fixa + progresso de scroll + menu mobile
 │   ├── Hero.astro              # foto/arte, posicionamento, links rápidos
-│   ├── Banner.astro            # faixa panorâmica da arte com scroll choreography
 │   ├── About.astro             # Sobre & Liderança/Comunicação
 │   ├── Stack.astro             # pipeline de entrega + filtro animado de tecnologias
 │   ├── Experience.astro        # timeline + abas Fullstack/DevOps
