@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Design tokens — GPD identity
+   ============================================================ */
+@theme {
+  --color-ink: #0e1317;
+  --color-surface: #131a20;
+  --color-surface-2: #172029;
+  --color-line: #1e2c36;
+  --color-petrol: #1a2e35;
+
+  --color-brand: #6d28d9;
+  --color-brand-deep: #5b21b6;
+  --color-brand-soft: #a78bfa;
+
+  --color-tech: #38bdf8;
+  --color-tech-soft: #7dd3fc;
+
+  --color-fg: #f8fafc;
+  --color-muted: #94a3b8;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-ink font-sans text-fg;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-brand) 70%, transparent);
+    color: var(--color-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-tech);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ============================================================
+   Components / utilities
+   ============================================================ */
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /* Card com spotlight que segue o ponteiro (via --mx / --my). */
+  .card {
+    @apply relative overflow-hidden rounded-2xl border border-line bg-surface;
+    transition:
+      border-color 0.4s var(--ease-out-expo),
+      transform 0.5s var(--ease-out-expo),
+      box-shadow 0.5s var(--ease-out-expo);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in oklab, var(--spot, var(--color-tech)) 14%, transparent),
+      transparent 60%
+    );
+  }
+  .card:hover::before {
+    opacity: 1;
+  }
+  .card:hover {
+    border-color: color-mix(in oklab, var(--spot, var(--color-tech)) 40%, var(--color-line));
+  }
+  .card[data-accent="brand"] {
+    --spot: var(--color-brand-soft);
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-ink/60 px-3 py-1 font-mono text-[0.72rem] text-muted;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.2em] text-tech uppercase;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium transition-all duration-300;
+  }
+  .btn-brand {
+    @apply bg-brand text-fg hover:bg-brand-deep;
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--color-brand-soft) 35%, transparent) inset,
+      0 10px 30px -10px color-mix(in oklab, var(--color-brand) 70%, transparent);
+  }
+  .btn-ghost {
+    @apply border border-line bg-surface/60 text-fg backdrop-blur hover:border-tech/50 hover:text-tech-soft;
+  }
+
+  .text-gradient-brand {
+    background: linear-gradient(100deg, var(--color-fg) 0%, var(--color-brand-soft) 55%, var(--color-tech-soft) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .grid-dots {
+    background-image: radial-gradient(color-mix(in oklab, var(--color-line) 90%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+/* ============================================================
+   Motion bootstrap
+   Elementos com [data-reveal] só ficam ocultos quando o JS de
+   animação estiver ativo e o usuário não preferir movimento reduzido.
+   ============================================================ */
+html.motion-ready [data-reveal] {
+  opacity: 0;
+}
+
+/* Fluxo do pipeline (CSS puro, barato). */
+@keyframes flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.flow-line {
+  stroke-dasharray: 4 8;
+  animation: flow 1.2s linear infinite;
+}
+
+@keyframes scrollcue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: pulse-ring 1.8s var(--ease-out-expo) infinite;
+}
+
+/* ============================================================
+   View Transitions
+   ============================================================ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+}

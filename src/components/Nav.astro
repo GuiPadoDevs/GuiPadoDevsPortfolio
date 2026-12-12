@@ -1,0 +1,76 @@
+---
+import Logo from "@/components/ui/Logo.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { navLinks, profile } from "@/data/profile";
+---
+
+<header
+  data-nav
+  class="group/nav fixed inset-x-0 top-0 z-50 transition-all duration-500 data-[scrolled]:border-b data-[scrolled]:border-line/70 data-[scrolled]:bg-ink/75 data-[scrolled]:backdrop-blur-xl"
+>
+  <div
+    data-scroll-progress
+    class="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-brand via-brand-soft to-tech"
+    aria-hidden="true"
+  >
+  </div>
+
+  <nav class="container-x flex h-16 items-center justify-between md:h-[4.5rem]" aria-label="Principal">
+    <a href="/" class="flex items-center gap-3" aria-label={`${profile.name} — início`}>
+      <span transition:name="gpd-logo"><Logo size={36} /></span>
+      <span class="hidden font-mono text-sm text-muted sm:inline">
+        <span class="text-fg">{profile.handle}</span><span class="text-brand-soft">.</span>
+      </span>
+    </a>
+
+    <ul class="hidden items-center gap-1 md:flex">
+      {
+        navLinks.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              data-nav-link={l.id}
+              class="group/link relative rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:text-fg data-[active]:text-fg"
+            >
+              {l.label}
+              <span class="absolute inset-x-3 -bottom-0.5 h-px origin-left scale-x-0 bg-tech transition-transform duration-500 group-hover/link:scale-x-100 group-data-[active]/link:scale-x-100" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <a href="/cv" class="btn btn-ghost !px-3.5 !py-2" data-astro-prefetch>
+        <Icon name="file" size={16} />
+        <span>CV</span>
+      </a>
+      <button
+        type="button"
+        class="grid size-10 place-items-center rounded-xl border border-line bg-surface/60 text-fg md:hidden"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+      >
+        <span data-icon-open><Icon name="menu" size={18} /></span>
+        <span data-icon-close class="hidden"><Icon name="close" size={18} /></span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" data-menu hidden class="border-t border-line bg-ink/95 backdrop-blur-xl md:hidden">
+    <ul class="container-x flex flex-col py-3">
+      {
+        navLinks.map((l, i) => (
+          <li>
+            <a href={l.href} class="flex items-center gap-3 py-3 text-lg text-fg">
+              <span class="font-mono text-xs text-tech">0{i + 1}</span>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>

@@ -1,0 +1,22 @@
+---
+interface Props {
+  index: string;
+  eyebrow: string;
+  title: string;
+  description?: string;
+  accent?: "brand" | "tech";
+}
+const { index, eyebrow, title, description, accent = "tech" } = Astro.props;
+---
+
+<header class="mb-12 max-w-3xl md:mb-16" data-reveal="up">
+  <p class="eyebrow flex items-center gap-3">
+    <span class={accent === "brand" ? "text-brand-soft" : "text-tech"}>{index}</span>
+    <span class="h-px w-10 bg-line" aria-hidden="true"></span>
+    <span class={accent === "brand" ? "text-brand-soft" : "text-tech"}>{eyebrow}</span>
+  </p>
+  <h2 class="mt-4 font-display text-3xl font-semibold tracking-tight text-balance text-fg sm:text-4xl md:text-5xl">
+    {title}
+  </h2>
+  {description && <p class="mt-5 text-base leading-relaxed text-pretty text-muted md:text-lg">{description}</p>}
+</header>

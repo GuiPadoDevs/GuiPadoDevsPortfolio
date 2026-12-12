@@ -1,0 +1,85 @@
+---
+import { ClientRouter } from "astro:transitions";
+import { getImage } from "astro:assets";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/jetbrains-mono";
+import "@/styles/global.css";
+import BackgroundMesh from "@/components/ui/BackgroundMesh.astro";
+import { bannerImage } from "@/data/media";
+import { profile } from "@/data/profile";
+
+interface Props {
+  title?: string;
+  description?: string;
+  background?: boolean;
+}
+
+const {
+  title = `${profile.name} — ${profile.role}`,
+  description = profile.summary,
+  background = true,
+} = Astro.props;
+
+// URLs absolutas só quando houver um domínio configurado (ex.: build na Vercel).
+const site = Astro.site;
+const canonical = site ? new URL(Astro.url.pathname, site) : undefined;
+const og = await getImage({ src: bannerImage, width: 1200, format: "jpeg" });
+const ogUrl = site ? new URL(og.src, site) : og.src;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  alternateName: profile.handle,
+  jobTitle: profile.role,
+  url: site?.toString(),
+  email: "mailto:guipadocastro@gmail.com",
+  sameAs: ["https://www.linkedin.com/in/guilherme-padovine-9184a820a", "https://github.com/GuiPadoDevs"],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0E1317" />
+    <meta name="author" content={profile.name} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Bootstrap de motion: só oculta [data-reveal] se o JS de animação puder rodar. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("motion-ready");
+        setTimeout(function () {
+          if (!window.__gpdMotion) d.classList.remove("motion-ready");
+        }, 2500);
+      })();
+    </script>
+
+    <ClientRouter fallback="swap" />
+  </head>
+  <body class="min-h-dvh overflow-x-clip">
+    {background && <BackgroundMesh />}
+    <slot />
+    <script>
+      import "@/scripts/motion";
+    </script>
+  </body>
+</html>

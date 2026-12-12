@@ -1,0 +1,199 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Icon from "@/components/ui/Icon.astro";
+import Logo from "@/components/ui/Logo.astro";
+import { heroImage, heroFocus } from "@/data/media";
+import {
+  profile,
+  contacts,
+  experiences,
+  education,
+  stack,
+  stackCategories,
+  softSkillCourses,
+  practices,
+} from "@/data/profile";
+
+const groups = stackCategories
+  .filter((c) => c.id !== "all")
+  .map((c) => ({ label: c.label, items: stack.filter((s) => s.category === c.id).map((s) => s.name) }));
+---
+
+<BaseLayout title={`Currículo — ${profile.name}`} description={`Currículo de ${profile.name}, ${profile.role}.`}>
+  <!-- Barra de ações (não imprime) -->
+  <div class="sticky top-0 z-40 border-b border-line/70 bg-ink/80 backdrop-blur-xl print:hidden">
+    <div class="mx-auto flex h-16 max-w-4xl items-center justify-between px-5">
+      <a href="/" class="group flex items-center gap-3 text-sm text-muted transition-colors hover:text-fg">
+        <Icon name="arrow-left" size={16} class="transition-transform group-hover:-translate-x-0.5" />
+        <span transition:name="gpd-logo"><Logo size={30} /></span>
+        <span class="hidden sm:inline">Voltar ao currículo vivo</span>
+      </a>
+      <button type="button" data-print class="btn btn-brand !py-2">
+        <Icon name="printer" size={16} />
+        Imprimir / PDF
+      </button>
+    </div>
+  </div>
+
+  <main class="mx-auto max-w-4xl px-3 py-8 sm:px-5 md:py-14 print:max-w-none print:p-0">
+    <article
+      class="cv-paper rounded-2xl bg-fg p-6 text-ink shadow-[0_40px_120px_-40px_rgba(109,40,217,0.6)] sm:p-10 md:p-12 print:rounded-none print:p-0 print:shadow-none"
+      data-reveal="up"
+    >
+      <!-- Cabeçalho -->
+      <header class="flex flex-col gap-6 border-b border-slate-200 pb-8 sm:flex-row sm:items-center">
+        <div class="size-24 shrink-0 overflow-hidden rounded-2xl ring-2 ring-brand/80" transition:name="profile-photo">
+          <Image
+            src={heroImage}
+            alt={`Foto de ${profile.name}`}
+            width={700}
+            class="h-full w-full object-cover"
+            style={`object-position: ${heroFocus}`}
+          />
+        </div>
+        <div class="min-w-0 flex-1">
+          <h1 class="font-display text-3xl font-bold tracking-tight md:text-4xl" transition:name="profile-name">
+            {profile.name}
+          </h1>
+          <p class="mt-1 font-medium text-brand">{profile.role}</p>
+          <ul class="mt-3 grid gap-x-5 gap-y-1 text-sm text-slate-600 sm:grid-cols-2">
+            {
+              contacts.map((c) => (
+                <li class="flex min-w-0 items-center gap-2">
+                  <Icon name={c.id} size={14} class="shrink-0 text-brand" />
+                  <a
+                    href={c.href}
+                    target={c.external ? "_blank" : undefined}
+                    rel={c.external ? "noopener noreferrer" : undefined}
+                    class="truncate hover:text-brand"
+                  >
+                    {c.id === "linkedin" ? "linkedin.com/in/guilherme-padovine-9184a820a" : c.id === "github" ? "github.com/GuiPadoDevs" : c.value}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </header>
+
+      <div class="mt-8 grid gap-10 md:grid-cols-[1fr_15rem] print:grid-cols-[1fr_14rem]">
+        <!-- Coluna principal -->
+        <div class="space-y-9">
+          <section>
+            <h2 class="cv-h2">Resumo</h2>
+            <p class="mt-3 leading-relaxed text-slate-700">{profile.summary}</p>
+          </section>
+
+          <section>
+            <h2 class="cv-h2">Experiência</h2>
+            <ol class="mt-4 space-y-7">
+              {
+                experiences.map((exp) => (
+                  <li class="break-inside-avoid">
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+                      <h3 class="font-display text-lg font-semibold">{exp.role}</h3>
+                      <p class="font-mono text-xs text-slate-500">{exp.period}</p>
+                    </div>
+                    <p class="text-xs font-medium tracking-wider text-sky-700 uppercase">{exp.kind}</p>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-700">{exp.summary}</p>
+                    {exp.facets.map((f) => (
+                      <div class="mt-2">
+                        {exp.facets.length > 1 && <p class="mt-3 text-sm font-semibold text-slate-800">{f.label}</p>}
+                        <ul class="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-700 marker:text-brand">
+                          {f.bullets.map((b) => (
+                            <li>{b}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                    {exp.highlight && <p class="mt-2 text-sm text-brand">★ {exp.highlight}</p>}
+                  </li>
+                ))
+              }
+            </ol>
+          </section>
+        </div>
+
+        <!-- Lateral -->
+        <aside class="space-y-8">
+          <section>
+            <h2 class="cv-h2">Stack</h2>
+            <dl class="mt-3 space-y-3 text-sm">
+              {
+                groups.map((g) => (
+                  <div>
+                    <dt class="font-semibold text-slate-800">{g.label}</dt>
+                    <dd class="text-slate-600">{g.items.join(" · ")}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </section>
+
+          <section>
+            <h2 class="cv-h2">Formação</h2>
+            <ul class="mt-3 space-y-3 text-sm">
+              {
+                education.map((e) => (
+                  <li>
+                    <p class="font-semibold text-slate-800">{e.title}</p>
+                    <p class="text-slate-500">{e.status === "Concluído" ? e.period : e.status}</p>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="cv-h2">Soft skills</h2>
+            <p class="mt-3 text-sm text-slate-600">
+              Estudo contínuo de comunicação, equipes e liderança. Cursos: {softSkillCourses.join(", ")}.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="cv-h2">Boas práticas</h2>
+            <p class="mt-3 text-sm text-slate-600">{practices.join(" · ")}</p>
+          </section>
+
+          <section>
+            <h2 class="cv-h2">Idiomas</h2>
+            <ul class="mt-3 text-sm text-slate-600">
+              {profile.languages.map((l) => <li>{l.name} — {l.level}</li>)}
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </article>
+  </main>
+</BaseLayout>
+
+<style>
+  @reference "../styles/global.css";
+
+  .cv-h2 {
+    @apply flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.2em] text-brand uppercase;
+  }
+  .cv-h2::after {
+    content: "";
+    @apply h-px flex-1 bg-slate-200;
+  }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 14mm;
+    }
+    :global(html),
+    :global(body) {
+      background: #fff !important;
+    }
+    .cv-paper {
+      opacity: 1 !important;
+      transform: none !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>

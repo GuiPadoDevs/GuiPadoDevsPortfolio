@@ -1,0 +1,85 @@
+---
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import Icon from "@/components/ui/Icon.astro";
+import type { IconName } from "@/components/ui/icons";
+import { education, practices, profile } from "@/data/profile";
+
+const icons: IconName[] = ["graduation", "shield", "brain"];
+const statusStyle: Record<string, string> = {
+  Concluído: "border-line text-muted",
+  "Em andamento": "border-tech/40 text-tech-soft",
+  "Em estudo": "border-brand/50 text-brand-soft",
+};
+---
+
+<section id="formacao" class="relative py-24 md:py-32">
+  <div class="container-x">
+    <SectionHeading
+      index="04"
+      eyebrow="Formação & Foco atual"
+      accent="brand"
+      title="Base acadêmica sólida, olhar no que vem a seguir."
+      description="Graduação em Sistemas de Informação e um foco atual claro: segurança em nuvem com AWS e Inteligência Artificial."
+    />
+
+    <ul class="grid gap-4 md:grid-cols-3" data-stagger="0.05">
+      {
+        education.map((e, i) => (
+          <li class="card flex flex-col p-6 md:p-7" data-accent={e.accent} data-reveal="up" data-tilt="4">
+            <div class="flex items-start justify-between gap-3">
+              <span
+                class:list={[
+                  "grid size-12 place-items-center rounded-xl border",
+                  e.accent === "brand"
+                    ? "border-brand/40 bg-brand/15 text-brand-soft"
+                    : "border-tech/30 bg-tech/10 text-tech",
+                ]}
+              >
+                <Icon name={icons[i] ?? "graduation"} size={22} />
+              </span>
+              <span class:list={["chip", statusStyle[e.status]]}>
+                {e.status !== "Concluído" && (
+                  <span
+                    class:list={[
+                      "pulse-dot relative size-1.5 rounded-full",
+                      e.accent === "brand" ? "bg-brand-soft text-brand-soft" : "bg-tech text-tech",
+                    ]}
+                  />
+                )}
+                {e.status}
+              </span>
+            </div>
+            <h3 class="mt-6 font-display text-xl leading-snug font-semibold text-fg">{e.title}</h3>
+            <p class="mt-1 font-mono text-xs text-muted">{e.period}</p>
+            <p class="mt-4 text-sm leading-relaxed text-muted">{e.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-4 grid gap-4 md:grid-cols-3" data-stagger="0.1">
+      <div class="card p-6 md:col-span-2 md:p-7" data-reveal="up">
+        <p class="eyebrow">// boas práticas</p>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {practices.map((p) => <li class="chip !text-sm !text-fg">{p}</li>)}
+        </ul>
+      </div>
+      <div class="card p-6 md:p-7" data-accent="brand" data-reveal="up">
+        <p class="font-mono text-xs tracking-[0.2em] text-brand-soft uppercase">// idiomas</p>
+        {
+          profile.languages.map((l) => (
+            <div class="mt-4">
+              <div class="flex items-baseline justify-between">
+                <p class="font-display text-lg font-semibold">{l.name}</p>
+                <p class="font-mono text-xs text-muted">{l.level}</p>
+              </div>
+              <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-line">
+                <div class="h-full w-4/5 rounded-full bg-gradient-to-r from-brand to-brand-soft" />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,126 @@
+---
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { stack, stackCategories, pipeline } from "@/data/profile";
+
+const categoryLabel = Object.fromEntries(stackCategories.map((c) => [c.id, c.label]));
+---
+
+<section id="stack" class="relative py-24 md:py-32">
+  <div class="container-x">
+    <SectionHeading
+      index="02"
+      eyebrow="Stack & Arquitetura"
+      title="Fullstack no código. DevOps na entrega. AWS na base."
+      description="Uma visão do ecossistema com que trabalho — do frontend à observabilidade em produção. Filtre por área para explorar."
+    />
+
+    <!-- Pipeline / arquitetura -->
+    <div class="card mb-14 p-6 md:p-8" data-reveal="up">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p class="eyebrow">// esteira de entrega</p>
+        <p class="font-mono text-xs text-muted">commit → produção → observabilidade</p>
+      </div>
+      <ol class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:flex md:items-center md:gap-0" data-stagger>
+        {
+          pipeline.map((step, i) => (
+            <li class="contents">
+              <div
+                class:list={[
+                  "relative flex-1 rounded-xl border bg-ink/70 px-4 py-4 text-center md:min-w-0",
+                  i === 0 || i === 1
+                    ? "border-brand/40"
+                    : "border-tech/30",
+                ]}
+                data-reveal="scale"
+              >
+                <span class="font-mono text-[0.65rem] text-muted">0{i + 1}</span>
+                <p
+                  class:list={[
+                    "mt-1 font-display text-base font-semibold",
+                    i < 2 ? "text-brand-soft" : "text-tech-soft",
+                  ]}
+                >
+                  {step.label}
+                </p>
+                <p class="mt-0.5 text-xs text-muted">{step.sub}</p>
+              </div>
+              {i < pipeline.length - 1 && (
+                <svg class="hidden h-2 w-10 shrink-0 md:block lg:w-14" viewBox="0 0 56 8" aria-hidden="true">
+                  <line x1="0" y1="4" x2="50" y2="4" stroke="#38BDF8" stroke-width="1.5" class="flow-line" />
+                  <path d="M50 1 L55 4 L50 7" fill="none" stroke="#38BDF8" stroke-width="1.5" />
+                </svg>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+      <div class="mt-6 flex flex-wrap gap-2 border-t border-line pt-5 font-mono text-xs text-muted">
+        <span class="chip !border-tech/30">mensageria: RabbitMQ</span>
+        <span class="chip !border-tech/30">dados: PostgreSQL · MongoDB</span>
+        <span class="chip !border-brand/40">rituais: Sprint</span>
+      </div>
+    </div>
+
+    <!-- Filtro -->
+    <div data-filter-root>
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div class="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+          <div
+            class="relative inline-flex rounded-xl border border-line bg-surface/70 p-1 backdrop-blur"
+            role="group"
+            aria-label="Filtrar tecnologias"
+          >
+            <span
+              data-tab-indicator
+              class="absolute top-1 bottom-1 left-0 w-0 rounded-lg bg-gradient-to-r from-brand to-brand-deep shadow-[0_6px_20px_-6px_rgba(109,40,217,0.7)]"
+              aria-hidden="true"></span>
+            {
+              stackCategories.map((c, i) => (
+                <button
+                  type="button"
+                  data-filter={c.id}
+                  aria-pressed={i === 0 ? "true" : "false"}
+                  class="relative z-10 rounded-lg px-4 py-2 text-sm whitespace-nowrap text-muted transition-colors duration-300 hover:text-fg aria-pressed:text-fg"
+                >
+                  {c.label}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+        <p class="font-mono text-xs text-muted">
+          <span data-filter-count class="text-tech">{String(stack.length).padStart(2, "0")}</span> itens
+        </p>
+      </div>
+
+      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-stagger>
+        {
+          stack.map((s) => (
+            <li
+              data-category={s.category}
+              data-accent={s.accent}
+              data-reveal="up"
+              class="card group p-4 md:p-5"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <span
+                  class:list={[
+                    "mt-1.5 size-2 rounded-full transition-shadow duration-500",
+                    s.accent === "brand"
+                      ? "bg-brand-soft group-hover:shadow-[0_0_14px_2px_rgba(167,139,250,0.7)]"
+                      : "bg-tech group-hover:shadow-[0_0_14px_2px_rgba(56,189,248,0.7)]",
+                  ]}
+                />
+                <span class="font-mono text-[0.62rem] tracking-wider text-muted/70 uppercase">
+                  {categoryLabel[s.category]}
+                </span>
+              </div>
+              <p class="mt-4 font-display text-lg font-semibold text-fg">{s.name}</p>
+              <p class="mt-1 text-xs text-muted">{s.note}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

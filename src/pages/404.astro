@@ -1,0 +1,23 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Logo from "@/components/ui/Logo.astro";
+import Icon from "@/components/ui/Icon.astro";
+---
+
+<BaseLayout title="404 — Página não encontrada · GPD">
+  <main class="grid min-h-dvh place-items-center px-6 text-center">
+    <div data-stagger>
+      <div class="mx-auto w-fit" data-reveal="scale"><Logo size={56} /></div>
+      <p class="mt-8 font-mono text-sm text-tech" data-reveal="up">// erro 404</p>
+      <h1 class="mt-3 font-display text-4xl font-semibold md:text-6xl" data-reveal="up">
+        Rota <span class="text-gradient-brand">não encontrada</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-md text-muted" data-reveal="up">
+        Esse endpoint não existe — mas o currículo vivo está a um clique.
+      </p>
+      <a href="/" class="btn btn-brand mt-8" data-reveal="up">
+        <Icon name="arrow-left" size={16} /> Voltar ao início
+      </a>
+    </div>
+  </main>
+</BaseLayout>
