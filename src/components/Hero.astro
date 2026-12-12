@@ -97,11 +97,12 @@ const floating = [
             class="relative rounded-[2rem] bg-gradient-to-br from-brand via-brand-deep/60 to-tech/70 p-px shadow-[0_40px_120px_-30px_rgba(109,40,217,0.55)]"
             transition:name="profile-photo"
           >
-            <div class="relative aspect-[4/5] overflow-hidden rounded-[calc(2rem-1px)] bg-surface">
+            <div class="relative aspect-[3/4] overflow-hidden rounded-[calc(2rem-1px)] bg-surface">
               <Image
                 src={heroImage}
-                alt={`${profile.name} — arte GuiPadoDevs`}
-                quality={90}
+                alt={`Foto de ${profile.name}`}
+                widths={[384, 576, 768]}
+                sizes="(min-width: 640px) 352px, 90vw"
                 loading="eager"
                 fetchpriority="high"
                 class="h-full w-full object-cover"
