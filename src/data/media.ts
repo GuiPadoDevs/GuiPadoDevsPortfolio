@@ -3,12 +3,12 @@
  * e altere os imports abaixo — tudo é otimizado (AVIF/WebP + srcset) no build.
  */
 import profilePhoto from "@/assets/Profile.jpeg";
-import banner from "@/assets/Banner_GuiPadoDevs.jpeg";
+import banner from "@/assets/banner_profile.png";
 
 /** Foto do card do Hero e do cabeçalho do /cv (retrato 3:4). */
 export const heroImage = profilePhoto;
 /** `object-position` usado para enquadrar o rosto no card do hero / CV. */
 export const heroFocus = "50% 30%";
 
-/** Arte panorâmica 4:1 (faixa cinematográfica + Open Graph). */
+/** Arte panorâmica 2:1 (faixa cinematográfica + Open Graph). */
 export const bannerImage = banner;
